@@ -3,9 +3,10 @@
 The living reference for everything we know about the wire protocol. `docs/PLAN.md` says what we build;
 this file says what the amp actually does. Update it whenever an experiment gives a result.
 
-Tools for the experiments: `tools/katana-probe.ps1` (PowerShell + winmm, used for most results) and
-`testpages/capture/` (Chrome on the PC); both on port "KATANA3" with BOSS Tone Studio closed.
-Checklist to work through: `docs/testplan/phase-0.md`.
+Tool for the experiments: `tools/katana-probe.ps1` (PowerShell + winmm on the PC, port "KATANA3", BOSS Tone
+Studio closed). The early Phase 0 tools (the capture page `testpages/capture/`, the test APK `usbtest/`) were
+removed on 2026-11-26 and are only in the git history; results that name them stay valid. The Phase 0 checklist is
+`docs/testplan/phase-0.md`.
 
 ## 1. Status legend
 
@@ -18,7 +19,8 @@ Every statement carries one of these:
 | **[O]** | Open. Nobody knows yet; see the question ID in section 5. |
 
 Test setup for everything marked [C]: Windows PC with the BOSS driver (Web MIDI in Chrome or winmm from
-`katana-probe.ps1`), amp in the normal ("Vendor") USB mode. Section 3 is measured on the phone with the test APK.
+`katana-probe.ps1`), amp in the normal ("Vendor") USB mode. Section 3 is measured on the phone with the test APK
+(removed since, see above).
 
 ## 2. What is known
 
@@ -72,8 +74,7 @@ F0 41 <dev> 01 05 07 <cmd> <addr x4> <data ...> <checksum> F7
   byte by byte. Convert to a linear number (`b0*128^3 + b1*128^2 + b2*128 + b3`), calculate, convert back. [D]
 - The same holds for the **size field of RQ1**: a size above 127 is not a plain byte count in the last byte.
   Range sizes in 7-bit notation work on the amp (`00 02 00 00`, `01 20 00 00`). [C 2026-11-15]
-- Implementation with tests: `src/protocol/address.ts` in the app (addresses are linear numbers inside the app);
-  `testpages/shared/katana.js` (`toLinear`, `fromLinear`, `addOffset`) for the test pages.
+- Implementation with tests: `src/protocol/address.ts` in the app (addresses are linear numbers inside the app).
 
 ### 2.5 Value encodings
 
@@ -611,12 +612,12 @@ Raw descriptors (206 bytes, device descriptor followed by the configuration):
 
 ## 4. How to run an experiment
 
-1. Start the static server for `testpages/` and open `http://localhost:8080/capture/` in Chrome. Close BOSS Tone Studio.
-2. Connect. The tool only sends an identity request; it never switches editor mode by itself.
-3. Press "Start" at the experiment in the checklist panel, set markers for everything you do on the amp, press "End".
-4. Type what you saw into the notes field, then "Download JSON" and move the file into `captures/` (git-ignored;
-   captures may contain personal patch data).
-5. Copy the result and the decision into the "Result / decision" field below, with the date and the capture file name.
+1. Close BOSS Tone Studio and plug the amp into the PC.
+2. Run `tools/katana-probe.ps1` with the switch for the experiment (its parameter block explains each one; without
+   switches it only reads). For things done on the amp by hand use `-Listen <seconds>`. Unless a write switch is
+   given, it sends only the identity request and reads; it never switches editor mode by itself.
+3. The capture lands in `captures/` (git-ignored; captures may contain personal patch data).
+4. Copy the result and the decision into the "Result / decision" field below, with the date and the capture file name.
 
 Experiments marked "write" need the full backup with BOSS Tone Studio first (PLAN, "Phase 0 on the PC").
 

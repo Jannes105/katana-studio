@@ -10,7 +10,12 @@ Made for fine-tuning during rehearsal, phone in one hand, guitar on.
 ## Download
 
 Get `katana-studio-X.Y.Z.apk` from the [Releases page](https://github.com/Jannes105/katana-studio/releases) and
-install it on the phone (Android 10 or newer). Plug in the amp with a USB-C cable and the app opens by itself.
+install it on the phone (Android 10 or newer). The app is not in the Play Store, so Android asks once whether your
+browser or file manager may install apps; allow it for this install. Plug in the amp with a USB-C cable and the app
+opens by itself.
+
+Tested on the KATANA-100 Gen 3 only. Other Gen 3 models may need a small change before the app recognises them;
+if you try one, please open an issue. MkI, MkII, KATANA:GO and the bass models are not supported.
 
 ## Features
 
